@@ -183,7 +183,7 @@
     function adult(o) {
       var errors = [];
       var age = +o.age, w = +o.weight, h = +o.height;
-      if (!(age >= 18 && age <= 110)) errors.push(age < 18 ? 'تحت 18 سنة استخدمي تبويب «طفل» (منحنيات WHO).' : 'العمر لازم يكون بين 18 و110 سنة.');
+      if (!(age >= 18 && age <= 110)) errors.push(age < 18 ? 'تحت 18 سنة استخدمي تبويب «CHILD» (منحنيات WHO).' : 'العمر لازم يكون بين 18 و110 سنة.');
       if (!(w >= 25 && w <= 350)) errors.push('الوزن لازم يكون بين 25 و350 كجم.');
       if (!(h >= 120 && h <= 230)) errors.push('الطول لازم يكون بين 120 و230 سم.');
       if (errors.length) return { errors: errors };

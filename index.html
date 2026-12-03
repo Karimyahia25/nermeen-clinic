@@ -46,7 +46,7 @@ header.top{padding:calc(14px + env(safe-area-inset-top)) 16px 38px;background:li
 .sub{font-family:var(--font);direction:ltr;font-size:14px;font-style:italic;color:var(--sub);margin-top:3px}
 main{max-width:600px;margin:-26px auto 0;padding:0 14px 24px}
 .tabs{display:flex;gap:6px;background:#fff;border-radius:16px;padding:5px;box-shadow:0 6px 20px rgba(var(--shadow),.14);position:sticky;top:6px;z-index:5}
-.tabs button{flex:1;min-height:48px;border:0;border-radius:12px;background:transparent;font:inherit;font-weight:700;font-size:16px;color:var(--muted);cursor:pointer}
+.tabs button{flex:1;min-height:48px;letter-spacing:1px;border:0;border-radius:12px;background:transparent;font:inherit;font-weight:700;font-size:16px;color:var(--muted);cursor:pointer}
 .tabs button small{display:block;font-weight:500;font-size:11px;opacity:.85;line-height:1.1}
 .tabs button[aria-selected=true]{background:linear-gradient(135deg,var(--b100),var(--t100));color:var(--deep);box-shadow:inset 0 0 0 1.5px var(--b300)}
 .panel{margin-top:14px}
@@ -143,8 +143,8 @@ dialog ul{padding-inline-start:20px;margin:4px 0}
 
 <main>
   <nav class="tabs" role="tablist" aria-label="نوع الحالة">
-    <button role="tab" id="tab-adult" aria-selected="true" aria-controls="adult">بالغ<small>Adult</small></button>
-    <button role="tab" id="tab-child" aria-selected="false" aria-controls="child">طفل<small>Child · WHO charts</small></button>
+    <button role="tab" id="tab-adult" aria-selected="true" aria-controls="adult">ADULT</button>
+    <button role="tab" id="tab-child" aria-selected="false" aria-controls="child">CHILD</button>
   </nav>
 
   <!-- ===================== ADULT ===================== -->
