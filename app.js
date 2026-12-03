@@ -214,7 +214,7 @@
 
   function buildShare() {
     var r = cs.res, o = cs.input, ys = Math.floor(r.m / 12), ms = r.m % 12;
-    var t = ['Dr Nermeen Clinic', (o.sex === 'boy' ? 'ولد' : 'بنت') + '، ' + (ys ? ys + ' سنة ' : '') + (ms ? ms + ' شهر' : (ys ? '' : '0 شهر')) + '، ' + o.weight + ' كجم، ' + o.height + ' سم'];
+    var t = ['Dr Nermeen Clinic', (o.sex === 'boy' ? 'Boy' : 'Girl') + '، ' + (ys ? ys + ' سنة ' : '') + (ms ? ms + ' شهر' : (ys ? '' : '0 شهر')) + '، ' + o.weight + ' كجم، ' + o.height + ' سم'];
     SUM_ORDER.forEach(function (ind) {
       var x = r.results[ind];
       t.push(C.IND_NAME[ind] + ': ' + (x.available ? sgn(x.z) + ' SD — ' + x.cls.ar : 'غير متاح'));
