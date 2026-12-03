@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var C = NermeenCore(WHO);
-  var VERSION = '1.0.0', DATA_DATE = '3/12/2026';
+  var VERSION = '1.1.0', DATA_DATE = '3/12/2026';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -251,7 +251,7 @@
     var y0 = Math.floor(lo / step) * step, y1 = Math.ceil(hi / step) * step;
     var X = function (m) { return ml + (m - a) / (b - a) * (W - ml - mr); };
     var Y = function (v) { return mt + (1 - (v - y0) / (y1 - y0)) * (H - mt - mb); };
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + C.IND_NAME[ind] + '" font-family="Segoe UI,Tahoma,sans-serif">';
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + C.IND_NAME[ind] + '" style="font-family:var(--font)">';
     // grid + y ticks
     var dec = step < 1 ? 1 : 0;
     for (var v = y0; v <= y1 + 1e-9; v += step) {
@@ -317,6 +317,13 @@
       else if (navigator.clipboard) { navigator.clipboard.writeText(t).then(function () { b.textContent = 'اتنسخت ✓'; setTimeout(function () { b.textContent = 'مشاركة النتيجة (نص)'; }, 1800); }); }
     };
   });
+
+  var fontSel = $('#fontSel');
+  fontSel.value = document.documentElement.getAttribute('data-font') || 'cairo';
+  fontSel.onchange = function () {
+    document.documentElement.setAttribute('data-font', fontSel.value);
+    try { localStorage.setItem('nc_font', fontSel.value); } catch (e) {}
+  };
 
   $('#ver').textContent = VERSION; $('#dataDate').textContent = DATA_DATE;
   $('#aboutBtn').onclick = function () { $('#about').showModal(); };

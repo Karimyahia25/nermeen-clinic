@@ -8,12 +8,19 @@
 <meta name="theme-color" id="themeColor" content="#bfe6f5">
 <meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts.css">
+<script>try{var f=localStorage.getItem("nc_font");if(f)document.documentElement.setAttribute("data-font",f)}catch(e){}</script>
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nermeen Clinic">
 <style>
+html{--font:'Cairo','Segoe UI',Tahoma,system-ui,sans-serif}
+html[data-font=tajawal]{--font:'Tajawal','Segoe UI',Tahoma,system-ui,sans-serif}
+html[data-font=almarai]{--font:'Almarai','Segoe UI',Tahoma,system-ui,sans-serif}
+html[data-font=plex]{--font:'IBM Plex Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif}
+html[data-font=readex]{--font:'Readex Pro','Segoe UI',Tahoma,system-ui,sans-serif}
 :root{
   --card:#fff; --r:18px;
   --ok-bg:#dff5ec; --ok:#0b6b52; --warn-bg:#fff0cc; --warn:#7d5200; --bad-bg:#fde3e3; --bad:#9c2323; --info-bg:#dff0fb; --info:#1a6392;
@@ -31,12 +38,12 @@ html[data-sex=girl]{
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
-body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",system-ui,-apple-system,sans-serif;color:var(--ink);line-height:1.55;
+body{margin:0;font-family:var(--font);color:var(--ink);line-height:1.55;
   background:linear-gradient(180deg,var(--bg0) 0,var(--bg) 220px);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
 header.top{padding:calc(14px + env(safe-area-inset-top)) 16px 38px;background:linear-gradient(135deg,var(--hdr1) 0%,var(--hdr2) 100%);border-radius:0 0 28px 28px;text-align:center}
-.brand{font-family:"Segoe UI",system-ui,sans-serif;font-weight:800;font-size:25px;letter-spacing:.2px;color:var(--deep);direction:ltr}
+.brand{font-family:var(--font);font-weight:800;font-size:25px;letter-spacing:.2px;color:var(--deep);direction:ltr}
 .brand b{color:var(--t700)}
-.sub{font-family:"Segoe UI",system-ui,sans-serif;direction:ltr;font-size:14px;font-style:italic;color:var(--sub);margin-top:3px}
+.sub{font-family:var(--font);direction:ltr;font-size:14px;font-style:italic;color:var(--sub);margin-top:3px}
 main{max-width:600px;margin:-26px auto 0;padding:0 14px 24px}
 .tabs{display:flex;gap:6px;background:#fff;border-radius:16px;padding:5px;box-shadow:0 6px 20px rgba(var(--shadow),.14);position:sticky;top:6px;z-index:5}
 .tabs button{flex:1;min-height:48px;border:0;border-radius:12px;background:transparent;font:inherit;font-weight:700;font-size:16px;color:var(--muted);cursor:pointer}
@@ -82,12 +89,12 @@ label.f{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin
 .chip{display:inline-block;border-radius:999px;padding:3px 12px;font-weight:800;font-size:14.5px}
 .chip.ok{background:var(--ok-bg);color:var(--ok)}.chip.warn{background:var(--warn-bg);color:var(--warn)}
 .chip.bad{background:var(--bad-bg);color:var(--bad)}.chip.info{background:var(--info-bg);color:var(--info)}
-.en{font-family:"Segoe UI",system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;font-size:12.5px;color:var(--muted)}
+.en{font-family:var(--font);direction:ltr;unicode-bidi:isolate;font-size:12.5px;color:var(--muted)}
 .gauge{direction:ltr;margin:14px 6px 22px;position:relative}
 .gauge .bar{display:flex;height:12px;border-radius:7px;overflow:hidden}
 .gauge .bar i{display:block}
 .gauge .mk{position:absolute;top:-7px;width:0;height:0;border-inline:7px solid transparent;border-top:11px solid var(--deep);transform:translateX(-50%)}
-.gauge .tk{position:absolute;top:16px;font-size:11px;color:var(--muted);transform:translateX(-50%);font-family:"Segoe UI",system-ui,sans-serif}
+.gauge .tk{position:absolute;top:16px;font-size:11px;color:var(--muted);transform:translateX(-50%);font-family:var(--font)}
 .rows{display:grid;gap:8px}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 12px;background:var(--b50);border-radius:12px}
 .row b{font-size:19px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
@@ -100,8 +107,8 @@ label.f{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin
 .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sum button{border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:8px 6px;font:inherit;cursor:pointer;text-align:center;color:var(--ink);min-height:92px}
 .sum button[aria-pressed=true]{border-color:var(--t500);background:linear-gradient(180deg,var(--t50),#fff);box-shadow:0 0 0 1.5px var(--t500)}
-.sum .nm{font-family:"Segoe UI",system-ui,sans-serif;direction:ltr;font-size:11.5px;font-weight:700;color:var(--b700)}
-.sum .z{font-family:"Segoe UI",system-ui,sans-serif;direction:ltr;font-weight:800;font-size:18px;margin:2px 0}
+.sum .nm{font-family:var(--font);direction:ltr;font-size:11.5px;font-weight:700;color:var(--b700)}
+.sum .z{font-family:var(--font);direction:ltr;font-weight:800;font-size:18px;margin:2px 0}
 .sum .chip{font-size:11.5px;padding:2px 8px;line-height:1.35}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
 .chips button{min-height:38px;border-radius:999px;border:1.5px solid var(--b300);background:#fff;color:var(--muted);font:inherit;font-weight:700;font-size:13.5px;padding:0 14px;cursor:pointer}
@@ -235,6 +242,7 @@ dialog ul{padding-inline-start:20px;margin:4px 0}
 
 <footer>
   <div>أداة مساعدة للفحص السريع وليست تشخيصًا — القرار الطبي للطبيبة المعالجة.</div>
+  <div style="margin:6px 0"><label for="fontSel" style="font-weight:700">الخط</label> <select id="fontSel" class="sel" style="width:auto;min-height:40px;font-size:14px;padding:4px 10px;margin-inline-start:6px"><option value="cairo">Cairo</option><option value="tajawal">Tajawal</option><option value="almarai">Almarai</option><option value="plex">IBM Plex Sans Arabic</option><option value="readex">Readex Pro</option></select></div>
   <div><button type="button" id="aboutBtn">المصادر والإصدار</button> <button type="button" id="install" hidden>تثبيت التطبيق</button></div>
 </footer>
 
