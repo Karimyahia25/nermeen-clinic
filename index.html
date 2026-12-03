@@ -9,18 +9,13 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="fonts.css">
-<script>try{var f=localStorage.getItem("nc_font");if(f)document.documentElement.setAttribute("data-font",f)}catch(e){}</script>
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nermeen Clinic">
 <style>
-html{--font:'Cairo','Segoe UI',Tahoma,system-ui,sans-serif}
-html[data-font=tajawal]{--font:'Tajawal','Segoe UI',Tahoma,system-ui,sans-serif}
-html[data-font=almarai]{--font:'Almarai','Segoe UI',Tahoma,system-ui,sans-serif}
-html[data-font=plex]{--font:'IBM Plex Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif}
-html[data-font=readex]{--font:'Readex Pro','Segoe UI',Tahoma,system-ui,sans-serif}
+html{--font:'IBM Plex Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif}
 :root{
   --card:#fff; --r:18px;
   --ok-bg:#dff5ec; --ok:#0b6b52; --warn-bg:#fff0cc; --warn:#7d5200; --bad-bg:#fde3e3; --bad:#9c2323; --info-bg:#dff0fb; --info:#1a6392;
@@ -242,7 +237,6 @@ dialog ul{padding-inline-start:20px;margin:4px 0}
 
 <footer>
   <div>أداة مساعدة للفحص السريع وليست تشخيصًا — القرار الطبي للطبيبة المعالجة.</div>
-  <div style="margin:6px 0"><label for="fontSel" style="font-weight:700">الخط</label> <select id="fontSel" class="sel" style="width:auto;min-height:40px;font-size:14px;padding:4px 10px;margin-inline-start:6px"><option value="cairo">Cairo</option><option value="tajawal">Tajawal</option><option value="almarai">Almarai</option><option value="plex">IBM Plex Sans Arabic</option><option value="readex">Readex Pro</option></select></div>
   <div><button type="button" id="aboutBtn">المصادر والإصدار</button> <button type="button" id="install" hidden>تثبيت التطبيق</button></div>
 </footer>
 

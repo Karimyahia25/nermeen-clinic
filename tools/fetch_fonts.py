@@ -12,11 +12,7 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 
 # slug -> (Google family name, css2 weight spec)
 FAMILIES = {
-    "cairo": ("Cairo", "wght@400..800"),
-    "tajawal": ("Tajawal", "wght@400;500;700;800"),
-    "almarai": ("Almarai", "wght@400;700;800"),
     "plex": ("IBM Plex Sans Arabic", "wght@400;500;600;700"),
-    "readex": ("Readex Pro", "wght@400..700"),
 }
 KEEP = ("arabic", "latin")
 

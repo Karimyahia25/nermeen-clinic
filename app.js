@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var C = NermeenCore(WHO);
-  var VERSION = '1.1.0', DATA_DATE = '3/12/2026';
+  var VERSION = '1.2.0', DATA_DATE = '3/12/2026';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -317,13 +317,6 @@
       else if (navigator.clipboard) { navigator.clipboard.writeText(t).then(function () { b.textContent = 'اتنسخت ✓'; setTimeout(function () { b.textContent = 'مشاركة النتيجة (نص)'; }, 1800); }); }
     };
   });
-
-  var fontSel = $('#fontSel');
-  fontSel.value = document.documentElement.getAttribute('data-font') || 'cairo';
-  fontSel.onchange = function () {
-    document.documentElement.setAttribute('data-font', fontSel.value);
-    try { localStorage.setItem('nc_font', fontSel.value); } catch (e) {}
-  };
 
   $('#ver').textContent = VERSION; $('#dataDate').textContent = DATA_DATE;
   $('#aboutBtn').onclick = function () { $('#about').showModal(); };
