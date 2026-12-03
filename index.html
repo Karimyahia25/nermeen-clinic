@@ -51,8 +51,10 @@ label.f{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin
 .seg input{position:absolute;opacity:0;inset:0}
 .seg span{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border:1.5px solid var(--b300);border-radius:12px;font-weight:700;background:#fbfeff;color:var(--muted);text-align:center;line-height:1.2}
 .seg input:checked+span{background:linear-gradient(135deg,var(--b100),var(--t100));color:#0e4a66;border-color:var(--t500);box-shadow:inset 0 0 0 1px var(--t500)}
-.seg.boy input:checked+span{background:#d3ecfb;border-color:var(--b500);box-shadow:inset 0 0 0 1px var(--b500)}
-.seg.girl input:checked+span{background:#d3f3ee}
+.seg .sx-boy span{background:#eaf5fd;border-color:#9fd0ee;color:#1e6f9f}
+.seg .sx-boy input:checked+span{background:#b9def6;border-color:#2f8fd0;box-shadow:inset 0 0 0 1.5px #2f8fd0;color:#0d4f7a}
+.seg .sx-girl span{background:#fff2f7;border-color:#f6bfd4;color:#a8466f}
+.seg .sx-girl input:checked+span{background:#fbd3e3;border-color:#ea7fa8;box-shadow:inset 0 0 0 1.5px #ea7fa8;color:#8a2c55}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;color:var(--muted)}
 .chk input{width:22px;height:22px;accent-color:var(--t700)}
 .actions{display:flex;gap:8px;margin-top:6px}
@@ -179,8 +181,8 @@ dialog ul{padding-inline-start:20px;margin:4px 0}
       <div class="grid">
         <div class="full">
           <div class="seg" id="c_sexseg" role="radiogroup" aria-label="النوع">
-            <label><input type="radio" name="c_sex" value="boy" checked><span>ولد Boy</span></label>
-            <label><input type="radio" name="c_sex" value="girl"><span>بنت Girl</span></label>
+            <label class="sx-boy"><input type="radio" name="c_sex" value="boy" checked><span>ولد Boy</span></label>
+            <label class="sx-girl"><input type="radio" name="c_sex" value="girl"><span>بنت Girl</span></label>
           </div>
         </div>
         <div><label class="f" for="c_y">العمر — سنين</label><div class="unit"><input class="in" id="c_y" inputmode="numeric" placeholder="2"><i>سنة</i></div></div>
