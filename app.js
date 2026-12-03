@@ -30,9 +30,19 @@
       $('#tab-' + n).setAttribute('aria-selected', n === name ? 'true' : 'false');
       $('#' + n).hidden = n !== name;
     });
+    applyTheme();
   }
   $('#tab-adult').onclick = function () { setTab('adult'); };
   $('#tab-child').onclick = function () { setTab('child'); };
+
+  /* ---------------- theme: whole screen follows the selected sex ---------------- */
+  function applyTheme() {
+    var adultTab = $('#tab-adult').getAttribute('aria-selected') === 'true';
+    var v = $('input[name=' + (adultTab ? 'a_sex' : 'c_sex') + ']:checked').value;
+    var girl = v === 'female' || v === 'girl';
+    document.documentElement.setAttribute('data-sex', girl ? 'girl' : 'boy');
+    $('#themeColor').setAttribute('content', girl ? '#fbd3e4' : '#bfe6f5');
+  }
 
   /* ================= ADULT ================= */
   function syncPreg() {
@@ -40,7 +50,7 @@
     $('#a_preg_wrap').hidden = !f;
     if (!f) $('#a_preg').checked = false;
   }
-  $$('input[name=a_sex]').forEach(function (r) { r.onchange = syncPreg; });
+  $$('input[name=a_sex]').forEach(function (r) { r.onchange = function () { syncPreg(); applyTheme(); }; });
 
   var BMI_SEG = [[14, 18.5, '#8ccbe9'], [18.5, 25, '#52c4a2'], [25, 30, '#f2c14e'], [30, 35, '#ee9b4a'], [35, 40, '#e0605e']];
   function gauge(b) {
@@ -125,7 +135,7 @@
   $('#c_y').oninput = $('#c_m').oninput = syncMode;
   $$('input[name=c_mode]').forEach(function (r) { r.onchange = function () { cs.modeTouched = true; }; });
   $$('input[name=c_sex]').forEach(function (r) {
-    r.onchange = function () { $('#c_sexseg').className = 'seg ' + r.value; };
+    r.onchange = function () { $('#c_sexseg').className = 'seg ' + r.value; applyTheme(); };
   });
   $('#c_sexseg').className = 'seg boy';
 
@@ -260,30 +270,30 @@
     // bands
     var band = function (up, dn, fill, op) {
       var pts = ms.map(function (m, i) { return X(m) + ',' + Y(L[up][i]); }).concat(ms.slice().reverse().map(function (m, i) { return X(m) + ',' + Y(L[dn][ms.length - 1 - i]); }));
-      return '<polygon points="' + pts.join(' ') + '" fill="' + fill + '" opacity="' + op + '"/>';
+      return '<polygon points="' + pts.join(' ') + '" style="fill:' + fill + '" opacity="' + op + '"/>';
     };
-    s += band(3, 2, '#ffe9b3', 0.55) + band(-2, -3, '#ffe9b3', 0.55) + band(2, -2, '#bff0e8', 0.6);
+    s += band(3, 2, '#ffe9b3', 0.55) + band(-2, -3, '#ffe9b3', 0.55) + band(2, -2, 'var(--band)', 0.75);
     // lines
     var line = function (z, col, w, dash) {
       var pts = ms.map(function (m, i) { return X(m).toFixed(1) + ',' + Y(L[z][i]).toFixed(1); }).join(' ');
-      return '<polyline points="' + pts + '" fill="none" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="5 4"' : '') + ' stroke-linejoin="round"/>';
+      return '<polyline points="' + pts + '" fill="none" style="stroke:' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="5 4"' : '') + ' stroke-linejoin="round"/>';
     };
     s += line(-1, '#7fb9d8', 1.2) + line(1, '#7fb9d8', 1.2) + line(-2, '#e08a00', 1.6) + line(2, '#e08a00', 1.6) +
-      line(-3, '#c0392b', 1.6, true) + line(3, '#c0392b', 1.6, true) + line(0, '#12857a', 2.6);
+      line(-3, '#c0392b', 1.6, true) + line(3, '#c0392b', 1.6, true) + line(0, 'var(--med)', 2.6);
     // z labels at right edge
     [-3, -2, -1, 0, 1, 2, 3].forEach(function (z) {
-      var col = Math.abs(z) === 3 ? '#c0392b' : Math.abs(z) === 2 ? '#b86e00' : z === 0 ? '#12857a' : '#4d86a8';
-      s += '<text x="' + (W - mr + 4) + '" y="' + (Y(L[z][ms.length - 1]) + 3.5) + '" font-size="10" font-weight="700" fill="' + col + '">' + (z > 0 ? '+' + z : z) + '</text>';
+      var col = Math.abs(z) === 3 ? '#c0392b' : Math.abs(z) === 2 ? '#b86e00' : z === 0 ? 'var(--med)' : '#4d86a8';
+      s += '<text x="' + (W - mr + 4) + '" y="' + (Y(L[z][ms.length - 1]) + 3.5) + '" font-size="10" font-weight="700" style="fill:' + col + '">' + (z > 0 ? '+' + z : z) + '</text>';
     });
     // child point
     if (inWin) {
       var px = X(childM), py = Y(x.value);
-      s += '<line x1="' + px + '" x2="' + px + '" y1="' + py + '" y2="' + (H - mb) + '" stroke="#0e4a66" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>' +
-        '<line x1="' + ml + '" x2="' + px + '" y1="' + py + '" y2="' + py + '" stroke="#0e4a66" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>' +
-        '<circle cx="' + px + '" cy="' + py + '" r="8.5" fill="#fff" opacity=".9"/><circle cx="' + px + '" cy="' + py + '" r="6" fill="#0e4a66"/><circle cx="' + px + '" cy="' + py + '" r="2" fill="#fff"/>';
+      s += '<line x1="' + px + '" x2="' + px + '" y1="' + py + '" y2="' + (H - mb) + '" style="stroke:var(--deep)" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>' +
+        '<line x1="' + ml + '" x2="' + px + '" y1="' + py + '" y2="' + py + '" style="stroke:var(--deep)" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>' +
+        '<circle cx="' + px + '" cy="' + py + '" r="8.5" fill="#fff" opacity=".9"/><circle cx="' + px + '" cy="' + py + '" r="6" style="fill:var(--deep)"/><circle cx="' + px + '" cy="' + py + '" r="2" fill="#fff"/>';
       var left = px > W * 0.62, above = py > mt + 30;
       var tx = left ? px - 12 : px + 12, ty = above ? py - 12 : py + 20;
-      s += '<text x="' + tx + '" y="' + ty + '" font-size="12" font-weight="800" fill="#0e4a66" text-anchor="' + (left ? 'end' : 'start') + '" stroke="#fff" stroke-width="3" paint-order="stroke">Z ' + sgn(x.z) + '</text>';
+      s += '<text x="' + tx + '" y="' + ty + '" font-size="12" font-weight="800" style="fill:var(--deep)" text-anchor="' + (left ? 'end' : 'start') + '" stroke="#fff" stroke-width="3" paint-order="stroke">Z ' + sgn(x.z) + '</text>';
     } else {
       s += '<text x="' + ((ml + W - mr) / 2) + '" y="' + (mt + 18) + '" font-size="12" fill="#7d5200" text-anchor="middle">سن الطفل خارج المدى المعروض — اختاري مدى تاني</text>';
     }
@@ -294,8 +304,8 @@
   $$('[data-reset]').forEach(function (b) {
     b.onclick = function () {
       var which = b.getAttribute('data-reset');
-      if (which === 'adult') { $('#adultForm').reset(); syncPreg(); $('#a_res').hidden = true; showErr($('#a_err'), []); }
-      else { $('#childForm').reset(); cs.modeTouched = false; cs.res = null; $('#c_res').hidden = true; $('#c_mode_wrap').hidden = true; $('#c_sexseg').className = 'seg boy'; showErr($('#c_err'), []); }
+      if (which === 'adult') { $('#adultForm').reset(); syncPreg(); applyTheme(); $('#a_res').hidden = true; showErr($('#a_err'), []); }
+      else { $('#childForm').reset(); cs.modeTouched = false; cs.res = null; $('#c_res').hidden = true; $('#c_mode_wrap').hidden = true; $('#c_sexseg').className = 'seg boy'; applyTheme(); showErr($('#c_err'), []); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
   });
