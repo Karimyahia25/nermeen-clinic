@@ -94,7 +94,7 @@
     $('#a_calCard').innerHTML = h;
     $('#a_res').hidden = false;
 
-    var t = ['Dr Nermeen Clinic', (o.sex === 'male' ? 'ذكر' : 'أنثى') + '، ' + o.age + ' سنة، ' + o.weight + ' كجم، ' + o.height + ' سم',
+    var t = ['Dr Nermeen Clinic', (o.sex === 'male' ? 'Male' : 'Female') + '، ' + o.age + ' سنة، ' + o.weight + ' كجم، ' + o.height + ' سم',
       'BMI: ' + bmi + ' (' + r.cat.ar + ')', 'الوزن الصحي: ' + fmt(r.healthy.lo, 1) + ' – ' + fmt(r.healthy.hi, 1) + ' كجم',
       'سعرات الحفاظ على الوزن: ' + Math.round(r.tdee) + ' kcal'];
     if (r.loss) t.push('سعرات النزول (' + fmt(r.loss.rateActual, 2) + ' كجم/أسبوع): ' + r.loss.kcal + ' kcal' + (r.loss.weeks != null ? ' — ' + timeText(r.loss.weeks) + ' للوصول لـ ' + fmt(r.loss.target, 1) + ' كجم' : ''));
