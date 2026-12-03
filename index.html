@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dr Nermeen Clinic</title>
+<meta name="description" content="Dr Nermeen Clinic — BMI، سعرات النزول، ومنحنيات نمو الأطفال (WHO)">
+<meta name="theme-color" content="#cfeef0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nermeen Clinic">
+<style>
+:root{
+  --bg:#eef8fc; --card:#fff; --ink:#12415c; --muted:#4d6f84; --line:#d5e8f2;
+  --b50:#e8f4fb; --b100:#cfe9f7; --b300:#8ccbe9; --b500:#3fa3d6; --b700:#1e6f9f;
+  --t50:#e6f8f6; --t100:#c5efe9; --t300:#7fd9cd; --t500:#2bb5a6; --t700:#12857a;
+  --ok-bg:#dff5ec; --ok:#0b6b52; --warn-bg:#fff0cc; --warn:#7d5200; --bad-bg:#fde3e3; --bad:#9c2323; --info-bg:#dff0fb; --info:#1a6392;
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",system-ui,-apple-system,sans-serif;color:var(--ink);line-height:1.55;
+  background:linear-gradient(180deg,#dff1f8 0,var(--bg) 220px);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+header.top{padding:calc(14px + env(safe-area-inset-top)) 16px 38px;background:linear-gradient(135deg,#bfe6f5 0%,#bdeee8 100%);border-radius:0 0 28px 28px;text-align:center}
+.brand{font-family:"Segoe UI",system-ui,sans-serif;font-weight:800;font-size:25px;letter-spacing:.2px;color:#0e4a66;direction:ltr}
+.brand b{color:var(--t700)}
+.sub{font-size:13.5px;color:#2d5f78;margin-top:2px}
+main{max-width:600px;margin:-26px auto 0;padding:0 14px 24px}
+.tabs{display:flex;gap:6px;background:#fff;border-radius:16px;padding:5px;box-shadow:0 6px 20px rgba(30,111,159,.14);position:sticky;top:6px;z-index:5}
+.tabs button{flex:1;min-height:48px;border:0;border-radius:12px;background:transparent;font:inherit;font-weight:700;font-size:16px;color:var(--muted);cursor:pointer}
+.tabs button small{display:block;font-weight:500;font-size:11px;opacity:.85;line-height:1.1}
+.tabs button[aria-selected=true]{background:linear-gradient(135deg,var(--b100),var(--t100));color:#0e4a66;box-shadow:inset 0 0 0 1.5px var(--b300)}
+.panel{margin-top:14px}
+.card{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:0 4px 16px rgba(30,111,159,.09);margin-bottom:12px;border:1px solid var(--line)}
+.card h2{margin:0 0 10px;font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .full{grid-column:1/-1}
+label.f{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.in,.sel{width:100%;min-height:48px;border:1.5px solid var(--b300);border-radius:12px;background:#fbfeff;font:inherit;font-size:17px;color:var(--ink);padding:8px 12px}
+.in:focus,.sel:focus,button:focus-visible,.seg input:focus-visible+span{outline:3px solid var(--b500);outline-offset:1px}
+.in::placeholder{color:#8fb1c3}
+.unit{position:relative}
+.unit .in{padding-inline-end:46px}
+.unit i{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:var(--muted);pointer-events:none}
+.seg{display:flex;gap:6px}
+.seg label{flex:1;position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border:1.5px solid var(--b300);border-radius:12px;font-weight:700;background:#fbfeff;color:var(--muted);text-align:center;line-height:1.2}
+.seg input:checked+span{background:linear-gradient(135deg,var(--b100),var(--t100));color:#0e4a66;border-color:var(--t500);box-shadow:inset 0 0 0 1px var(--t500)}
+.seg.boy input:checked+span{background:#d3ecfb;border-color:var(--b500);box-shadow:inset 0 0 0 1px var(--b500)}
+.seg.girl input:checked+span{background:#d3f3ee}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;color:var(--muted)}
+.chk input{width:22px;height:22px;accent-color:var(--t700)}
+.actions{display:flex;gap:8px;margin-top:6px}
+.btn{min-height:50px;border:0;border-radius:14px;font:inherit;font-size:17px;font-weight:800;cursor:pointer;padding:0 18px}
+.btn.primary{flex:1;color:#fff;background:linear-gradient(135deg,#127d73,#1c78ab)}
+.btn.ghost{background:var(--b50);color:var(--b700);border:1.5px solid var(--b300)}
+.btn:active{transform:translateY(1px)}
+.err{background:var(--bad-bg);color:var(--bad);border-radius:12px;padding:10px 14px;margin:10px 0 0;font-weight:600}
+.err ul{margin:0;padding-inline-start:18px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.res[hidden]{display:none}
+.res{scroll-margin-top:84px}
+
+/* results */
+.big{display:flex;align-items:center;gap:14px}
+.bignum{font-size:46px;font-weight:800;line-height:1;direction:ltr;color:#0e4a66}
+.chip{display:inline-block;border-radius:999px;padding:3px 12px;font-weight:800;font-size:14.5px}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}.chip.info{background:var(--info-bg);color:var(--info)}
+.en{font-family:"Segoe UI",system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;font-size:12.5px;color:var(--muted)}
+.gauge{direction:ltr;margin:14px 6px 22px;position:relative}
+.gauge .bar{display:flex;height:12px;border-radius:7px;overflow:hidden}
+.gauge .bar i{display:block}
+.gauge .mk{position:absolute;top:-7px;width:0;height:0;border-inline:7px solid transparent;border-top:11px solid #0e4a66;transform:translateX(-50%)}
+.gauge .tk{position:absolute;top:16px;font-size:11px;color:var(--muted);transform:translateX(-50%);font-family:"Segoe UI",system-ui,sans-serif}
+.rows{display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 12px;background:var(--b50);border-radius:12px}
+.row b{font-size:19px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.row.hl{background:linear-gradient(135deg,var(--t100),var(--b100));border:1.5px solid var(--t300)}
+.row.hl b{font-size:23px;color:#0b5e55}
+.row small{color:var(--muted);display:block;font-size:12px}
+.notes{margin:10px 0 0;padding:10px 14px;background:var(--warn-bg);color:var(--warn);border-radius:12px;font-size:14px}
+.notes ul{margin:0;padding-inline-start:18px}
+.notes li+li{margin-top:4px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sum button{border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:8px 6px;font:inherit;cursor:pointer;text-align:center;color:var(--ink);min-height:92px}
+.sum button[aria-pressed=true]{border-color:var(--t500);background:linear-gradient(180deg,var(--t50),#fff);box-shadow:0 0 0 1.5px var(--t500)}
+.sum .nm{font-family:"Segoe UI",system-ui,sans-serif;direction:ltr;font-size:11.5px;font-weight:700;color:var(--b700)}
+.sum .z{font-family:"Segoe UI",system-ui,sans-serif;direction:ltr;font-weight:800;font-size:18px;margin:2px 0}
+.sum .chip{font-size:11.5px;padding:2px 8px;line-height:1.35}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
+.chips button{min-height:38px;border-radius:999px;border:1.5px solid var(--b300);background:#fff;color:var(--muted);font:inherit;font-weight:700;font-size:13.5px;padding:0 14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--b100);color:#0e4a66;border-color:var(--b500)}
+.chips button:disabled{opacity:.4;cursor:not-allowed}
+.chart{direction:ltr;width:100%;background:linear-gradient(180deg,#f7fcfe,#fff);border:1px solid var(--line);border-radius:14px}
+.chart svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:8px;direction:ltr;justify-content:center}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{display:inline-block;width:18px;height:0;border-top:2.5px solid}
+.verdict{font-size:15px;margin-top:8px}
+footer{max-width:600px;margin:0 auto;padding:6px 18px 30px;text-align:center;color:var(--muted);font-size:12.5px}
+footer button{background:none;border:0;color:var(--b700);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;min-height:40px}
+dialog{border:0;border-radius:20px;max-width:540px;width:calc(100% - 28px);padding:0;color:var(--ink);box-shadow:0 20px 60px rgba(14,74,102,.35)}
+dialog::backdrop{background:rgba(14,74,102,.45)}
+dialog .in{padding:18px}
+dialog h3{margin:14px 0 4px;font-size:15px;color:var(--b700)}
+dialog p,dialog li{font-size:14px;margin:3px 0}
+dialog ul{padding-inline-start:20px;margin:4px 0}
+.toast{position:fixed;inset-inline:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:560px;margin:auto;background:#0e4a66;color:#fff;border-radius:14px;padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast[hidden]{display:none}
+.toast button{background:#fff;color:#0e4a66;border:0;border-radius:10px;font:inherit;font-weight:800;padding:8px 14px;min-height:40px;cursor:pointer}
+#install[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.res{animation:up .25s ease}@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Dr Nermeen <b>Clinic</b></div>
+  <div class="sub">أدوات التغذية ومتابعة نمو الأطفال</div>
+</header>
+
+<main>
+  <nav class="tabs" role="tablist" aria-label="نوع الحالة">
+    <button role="tab" id="tab-adult" aria-selected="true" aria-controls="adult">بالغ<small>Adult</small></button>
+    <button role="tab" id="tab-child" aria-selected="false" aria-controls="child">طفل<small>Child · WHO charts</small></button>
+  </nav>
+
+  <!-- ===================== ADULT ===================== -->
+  <section class="panel" id="adult" role="tabpanel" aria-labelledby="tab-adult">
+    <form class="card" id="adultForm" novalidate autocomplete="off">
+      <h2>بيانات البالغ</h2>
+      <div class="grid">
+        <div class="full">
+          <div class="seg" role="radiogroup" aria-label="النوع">
+            <label><input type="radio" name="a_sex" value="male" checked><span>ذكر Male</span></label>
+            <label><input type="radio" name="a_sex" value="female"><span>أنثى Female</span></label>
+          </div>
+        </div>
+        <div><label class="f" for="a_age">العمر</label><div class="unit"><input class="in" id="a_age" inputmode="numeric" placeholder="30"><i>سنة</i></div></div>
+        <div><label class="f" for="a_w">الوزن</label><div class="unit"><input class="in" id="a_w" inputmode="decimal" placeholder="75"><i>كجم</i></div></div>
+        <div><label class="f" for="a_h">الطول</label><div class="unit"><input class="in" id="a_h" inputmode="decimal" placeholder="165"><i>سم</i></div></div>
+        <div><label class="f" for="a_t">الوزن المستهدف <span class="en">(اختياري)</span></label><div class="unit"><input class="in" id="a_t" inputmode="decimal" placeholder="تلقائي"><i>كجم</i></div></div>
+        <div class="full"><label class="f" for="a_act">مستوى النشاط</label>
+          <select class="sel" id="a_act">
+            <option value="sed">قليل الحركة (شغل مكتبي، من غير تمرين)</option>
+            <option value="light" selected>نشاط خفيف (تمرين 1–3 أيام)</option>
+            <option value="mod">نشاط متوسط (تمرين 3–5 أيام)</option>
+            <option value="high">نشاط عالي (تمرين 6–7 أيام / شغل بدني)</option>
+          </select></div>
+        <div class="full"><label class="f" for="a_rate">معدل النزول المطلوب في الأسبوع</label>
+          <select class="sel" id="a_rate">
+            <option value="0.25">0.25 كجم (هادئ)</option>
+            <option value="0.5" selected>0.5 كجم (الموصى به)</option>
+            <option value="0.75">0.75 كجم (سريع)</option>
+            <option value="1">1 كجم (أقصى حد)</option>
+          </select></div>
+        <div class="full" id="a_preg_wrap" hidden><label class="chk"><input type="checkbox" id="a_preg"> حامل أو مرضعة</label></div>
+      </div>
+      <div class="err" id="a_err" role="alert" hidden></div>
+      <div class="actions"><button type="submit" class="btn primary">احسب</button><button type="button" class="btn ghost" data-reset="adult">مسح</button></div>
+    </form>
+
+    <div class="res" id="a_res" hidden aria-live="polite">
+      <div class="card" id="a_bmiCard"></div>
+      <div class="card" id="a_calCard"></div>
+      <div class="actions"><button type="button" class="btn ghost" style="flex:1" data-share="adult">مشاركة النتيجة (نص)</button></div>
+    </div>
+  </section>
+
+  <!-- ===================== CHILD ===================== -->
+  <section class="panel" id="child" role="tabpanel" aria-labelledby="tab-child" hidden>
+    <form class="card" id="childForm" novalidate autocomplete="off">
+      <h2>بيانات الطفل</h2>
+      <div class="grid">
+        <div class="full">
+          <div class="seg" id="c_sexseg" role="radiogroup" aria-label="النوع">
+            <label><input type="radio" name="c_sex" value="boy" checked><span>ولد Boy</span></label>
+            <label><input type="radio" name="c_sex" value="girl"><span>بنت Girl</span></label>
+          </div>
+        </div>
+        <div><label class="f" for="c_y">العمر — سنين</label><div class="unit"><input class="in" id="c_y" inputmode="numeric" placeholder="2"><i>سنة</i></div></div>
+        <div><label class="f" for="c_m">وشهور</label><div class="unit"><input class="in" id="c_m" inputmode="numeric" placeholder="6"><i>شهر</i></div></div>
+        <div><label class="f" for="c_w">الوزن</label><div class="unit"><input class="in" id="c_w" inputmode="decimal" placeholder="12.5"><i>كجم</i></div></div>
+        <div><label class="f" for="c_h">الطول</label><div class="unit"><input class="in" id="c_h" inputmode="decimal" placeholder="88"><i>سم</i></div></div>
+        <div class="full" id="c_mode_wrap" hidden>
+          <label class="f">طريقة قياس الطول <span class="en">(WHO)</span></label>
+          <div class="seg" role="radiogroup" aria-label="طريقة القياس">
+            <label><input type="radio" name="c_mode" value="lying"><span>نايم Length</span></label>
+            <label><input type="radio" name="c_mode" value="standing"><span>واقف Height</span></label>
+          </div>
+          <div class="hint">تحت سنتين المفروض القياس نايم، ومن سنتين واقف. التطبيق بيصحّح الفرق (0.7 سم) تلقائيًا لو القياس مختلف.</div>
+        </div>
+      </div>
+      <div class="err" id="c_err" role="alert" hidden></div>
+      <div class="actions"><button type="submit" class="btn primary">احسب وارسم</button><button type="button" class="btn ghost" data-reset="child">مسح</button></div>
+    </form>
+
+    <div class="res" id="c_res" hidden aria-live="polite">
+      <div class="card">
+        <h2>اختاري الشارت</h2>
+        <div class="sum" id="c_sum"></div>
+      </div>
+      <div class="card">
+        <h2 id="c_chartTitle"></h2>
+        <div class="chips" id="c_win" aria-label="مدى العمر في الشارت"></div>
+        <div class="chart" id="c_chart"></div>
+        <div class="legend">
+          <span><i style="border-color:#c0392b;border-top-style:dashed"></i>±3 SD</span>
+          <span><i style="border-color:#e08a00"></i>±2 SD</span>
+          <span><i style="border-color:#7fb9d8"></i>±1 SD</span>
+          <span><i style="border-color:#12857a;border-top-width:3.5px"></i>Median</span>
+          <span><i style="border-color:#0e4a66;border-top-width:7px;width:9px;border-radius:50%"></i>الطفل</span>
+        </div>
+        <div class="verdict" id="c_verdict"></div>
+      </div>
+      <div class="actions"><button type="button" class="btn ghost" style="flex:1" data-share="child">مشاركة النتيجة (نص)</button></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>أداة مساعدة للفحص السريع وليست تشخيصًا — القرار الطبي للطبيبة المعالجة.</div>
+  <div><button type="button" id="aboutBtn">المصادر والإصدار</button> <button type="button" id="install" hidden>تثبيت التطبيق</button></div>
+</footer>
+
+<dialog id="about">
+  <div class="in">
+    <h2 style="margin:0">Dr Nermeen Clinic <span class="en">v<span id="ver"></span></span></h2>
+    <h3>المصادر العلمية</h3>
+    <ul>
+      <li><b>WHO Child Growth Standards 2006</b> — من الولادة لحد 5 سنين (Weight/Length-Height/BMI-for-age).</li>
+      <li><b>WHO Growth Reference 2007</b> — من 5 لـ 19 سنة (Height/BMI-for-age، وWeight-for-age لحد 10 سنين).</li>
+      <li>تصنيف الـ BMI للبالغين: <b>WHO</b> (18.5 / 25 / 30 / 35 / 40).</li>
+      <li>سعرات الراحة (BMR): معادلة <b>Mifflin-St Jeor</b> (1990) × معامل النشاط (1.2 / 1.375 / 1.55 / 1.725).</li>
+      <li>النزول: كل 1 كجم ≈ 7700 كالوري. الحد الأدنى الآمن 1200 للست و1500 للراجل.</li>
+    </ul>
+    <h3>تفاصيل التصنيف عند الأطفال</h3>
+    <ul>
+      <li>الطول: أقل من -2 SD قصير القامة، أكتر من +2 SD طويل.</li>
+      <li>BMI أقل من 5 سنين: أكتر من +1 معرّض، +2 زيادة وزن، +3 سمنة. من 5 لـ 19: أكتر من +1 زيادة وزن، +2 سمنة. وأقل من -2 نحافة.</li>
+      <li>Weight-for-age: أقل من -2 ناقص، أكتر من +2 زائد (والأدق تأكيده بـ BMI-for-age).</li>
+    </ul>
+    <h3>الخصوصية</h3>
+    <p>التطبيق مبيحفظش أي بيانات عن العملاء ولا بيبعتها لأي مكان. كل شيء بيتحسب على جهازك.</p>
+    <h3>التحديث</h3>
+    <p>التطبيق بيتحدّث تلقائيًا لما تفتحيه والنت شغال، ويشتغل أوفلاين بعد أول فتح. إصدار بيانات WHO: <span id="dataDate"></span>.</p>
+    <h3>تثبيته على الموبايل</h3>
+    <p>أندرويد (Chrome): ⋮ ← «تثبيت التطبيق». آيفون (Safari): زرار المشاركة ← «إضافة إلى الشاشة الرئيسية».</p>
+    <div class="actions" style="margin-top:14px"><button class="btn primary" id="aboutClose">تمام</button></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" hidden><span>فيه نسخة أحدث من التطبيق</span><button id="reload">تحديث</button></div>
+
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

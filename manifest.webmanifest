@@ -1,0 +1,18 @@
+{
+  "name": "Dr Nermeen Clinic",
+  "short_name": "Nermeen Clinic",
+  "description": "BMI وسعرات النزول ومنحنيات نمو الأطفال (WHO)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl",
+  "background_color": "#eef8fc",
+  "theme_color": "#cfeef0",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
